@@ -17,4 +17,4 @@ $ rails generate rspec:controller Home index \
 --no-helper-specs
 ```
 
-With this, it will only create controller for us since we don't need to create spec for controller/view and helper at this moment
+With this, it will only create controller/views for us since we don't need to create spec for controller/views and helper at this moment
