@@ -8,7 +8,22 @@ Sometimes, we want to create a singular spec (RSpec by default will create plura
 $ rails generate rspec:feature visitors_see_home_page --singularize
 ```
 
-Let's assume that we have `root 'home#index'` which refers to the home page landing html.
+We add the following spec to check if the user be able to see the home page.
+
+```ruby
+scenario "by visiting the root path" do
+  visit root_path
+  expect(page).to have_content "Welcome to Skeleton App"
+end
+```
+
+Update our `config/routes.rb` so that the `HomeController` index action to be our `root_path`.
+
+```ruby
+root 'home#index'
+```
+
+Next is to create our `HomeController` to fix our `rspec` test.
 
 ```bash
 $ rails generate rspec:controller Home index \
