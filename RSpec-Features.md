@@ -18,3 +18,10 @@ $ rails generate rspec:controller Home index \
 ```
 
 With this, it will only create controller/views for us since we don't need to create spec for controller/views and helper at this moment
+
+At this point, we want the home/index page to be publicly available. We need to make some adjustment to our `HomeController` class
+
+```ruby
+# app/controllers/home_controller.rb
+skip_before_action :authenticate_member!
+```
